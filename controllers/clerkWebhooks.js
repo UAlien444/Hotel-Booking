@@ -1,5 +1,5 @@
 import { Webhook } from "svix";
-import User from "../models/UserModel";
+import User from "../models/UserModel.js";
 
 const clerkWebhook = async (req, res) => {
   try {
