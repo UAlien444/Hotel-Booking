@@ -27,13 +27,19 @@ connectDB();
 
 connectCloudinary();
 
-app.use(express.json());
+app.use(express.json({
+    verify: (req, res, buf) => {
+      req.rawBody = buf; 
+    },
+  }));
 
-app.use(clerkMiddleware());
 
 // For Clerk
 
 app.use("/api/webhooks", clerkWebhook);
+
+app.use(clerkMiddleware());
+
 
 //Routes
 
