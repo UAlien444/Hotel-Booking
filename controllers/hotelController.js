@@ -1,4 +1,4 @@
-import Hotel from "../models/HotelModel";
+import Hotel from "../models/HotelModel.js";
 
 // DESC     Find Hotel By Id
 // PATH     GET    /api/hotel/:id

@@ -7,6 +7,9 @@ import dotenv from "dotenv";
 import userRouter from "./routes/usersRoute.js";
 import hotelRouter from "./routes/hotelsRoute.js";
 import roomRouter from "./routes/roomsRoute.js";
+
+import bookingsRoute from "./routes/bookingsRoute.js";
+ 
 import connectCloudinary from "./config/cloudinary.js";
 
 import cors from "cors";
@@ -15,7 +18,10 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: 'http://localhost:5173', // Your exact frontend URL
+  credentials: true                // Required to allow cookie passing
+}));
 
 connectDB();
 
@@ -39,6 +45,10 @@ app.use("/api/bookings", bookingsRoute);
 app.get("/", (req, res) => {
   res.send("API IS WORKING . . . ");
 });
+
+app.all(  '/*splat' , ( req , res ) => {
+	res.status(404).json({message : 'Path Not Found . . . '})
+})
 
 console.log("PORT : ", process.env.PORT);
 

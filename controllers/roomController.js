@@ -1,6 +1,6 @@
-import Hotel from "../models/HotelModel";
-import Room from "../models/RoomModel";
-import User from "../models/UserModel";
+import Hotel from "../models/HotelModel.js";
+import Room from "../models/RoomModel.js";
+import User from "../models/UserModel.js";
 
 import { v2 as cloudinary } from "cloudinary";
 

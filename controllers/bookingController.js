@@ -1,6 +1,6 @@
-import Booking from "../models/BookingModel";
-import Hotel from "../models/HotelModel";
-import Room from "../models/RoomModel";
+import Booking from "../models/BookingModel.js";
+import Hotel from "../models/HotelModel.js";
+import Room from "../models/RoomModel.js";
 
 export const checkAvailability = async (req, res) => {
   try {

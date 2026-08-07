@@ -1,11 +1,11 @@
-import protector from "../middlewares/protector";
+import protector from "../middlewares/protector.js";
 
-import { getHotel, addHotel } from "../controllers/hotelController";
+import { getHotel, addHotel } from "../controllers/hotelController.js";
 
 import express from "express";
 
-const hotelRouter = new express.Router();
+const  router  = new express.Router();
 
 router.route("/").get(getHotel).post(protector, addHotel);
 
-export default hotelRouter;
+export default router;

@@ -1,4 +1,4 @@
-import User from "../models/UserModel";
+import User from "../models/UserModel.js";
 
 const protector = async (req, res, next) => {
   const { userId } = req.auth;

@@ -41,6 +41,7 @@ const clerkWebhook = async (req, res) => {
 
     switch (type) {
       case "user.created": {
+		  console.log('CREATING ACCOUNT . . . . ')
         const user = await User.create(userData);
         break;
       }

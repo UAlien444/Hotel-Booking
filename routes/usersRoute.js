@@ -1,11 +1,11 @@
-import protector from "../middlewares/protector";
+import protector from "../middlewares/protector.js";
 
-import { getUser, updateRecentSearched } from "../controllers/userController";
+import { getUser, updateRecentSearched } from "../controllers/userController.js";
 
 import express from "express";
 
-const userRouter = new express.Router();
+const router = new express.Router();
 
 router.route("/").get(protector, getUser).put(protector, updateRecentSearched);
 
-export default userRouter;
+export default router;

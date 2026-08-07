@@ -1,19 +1,21 @@
-import protector, { allowedTo } from "../middlewares/protector";
+import protector, { allowedTo } from "../middlewares/protector.js";
 
 import {
   getRoom,
   addRoom,
   toggleAvailability,
-} from "../controllers/roomController";
+  getRoomOwner ,
+  getRooms
+} from "../controllers/roomController.js";
 
 import express from "express";
-import upload from "../middlewares/uploader";
+import upload from "../middlewares/uploader.js";
 
-const roomRouter = new express.Router();
+const router  = new express.Router();
 
 router
   .route("/")
-  .post(protector, allowedTo("owner"), upload.array("images", 4), addRoom);
+  .post(protector, allowedTo("owner"), upload.array("images", 4), addRoom).get(getRooms);
 router
   .route("/:id")
   .get(getRoom)
@@ -22,4 +24,4 @@ router
 
 router.route("/:id/owner").get(getRoomOwner);
 
-export default roomRouter;
+export default  router ;
