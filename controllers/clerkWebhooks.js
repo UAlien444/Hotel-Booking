@@ -14,8 +14,6 @@ const clerkWebhook = async (req, res) => {
       return res.status(400).json({ error: "Missing svix headers" });
     }
 	
-	
-	console.log('Payload  :\n Raw ?  ' ,req.rawBody  , '\ntO STR : ' , req.rawBody ? req.rawBody.toString("utf8") :  null  , ' \nJSON : '  , JSON.stringify(req.body))
 
     const payload = req.rawBody
       ? req.rawBody.toString("utf8")
@@ -29,7 +27,7 @@ const clerkWebhook = async (req, res) => {
         "svix-timestamp": svix_timestamp,
         "svix-signature": svix_signature,
       });
-      console.log( 'Payload Verified Successfully . . .' );
+	  
 	  
     } catch (err) {
       console.log("Error While Verifying Payload ... \n", err);
@@ -38,7 +36,7 @@ const clerkWebhook = async (req, res) => {
         .json({ err: "Error While Payload Verification . . . " });
     }
 	
-	console.log('  EV : '  , ev )
+	
 	
 	
     const { data, type } =  ev ? ev  :req.body ;
@@ -60,18 +58,24 @@ const clerkWebhook = async (req, res) => {
 
     switch (type) {
       case "user.created": {
+		  
+		  
         console.log("CREATING ACCOUNT . . . . ");
         const user = await User.create({ ...userData , _id :  id });
         break;
       }
 
       case "user.deleted": {
+        console.log("Deleting  ACCOUNT . . . . ");
+		  
         const user = await User.findByIdAndDelete( id );
         break;
       }
 
       case "user.updated": {
-        const user = await User.findByIdAndUpdate( id , userData);
+        console.log("Updating ACCOUNT . . . . ");
+		  
+        const user = await User.findByIdAndUpdate( id , userData , {new : true });
         break;
       }
     }
